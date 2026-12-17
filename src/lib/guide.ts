@@ -2,7 +2,10 @@ import { z } from "zod";
 
 // 호짬 가이드 공통 규칙: 주소(slug), 요약, 입력 검증. 서버와 브라우저에서 함께 씁니다.
 
-export const GUIDE_PAGE_SIZE = 12;
+/** 목록 위쪽 카드에 보이는 최신 글 수 */
+export const GUIDE_CARD_COUNT = 10;
+/** 아래 전체 글 표의 한 페이지 글 수 */
+export const GUIDE_PAGE_SIZE = 10;
 
 /**
  * 글 카테고리. 관리자에서만 보이는 내부 분류이며 방문자 화면에는 표시하지 않습니다.

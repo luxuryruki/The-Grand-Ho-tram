@@ -5,7 +5,6 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useConsult } from "@/components/consult/consult-provider";
 import { CONSULT_ENABLED, ENGLISH_ENABLED } from "@/lib/features";
-import { KAKAO_CHAT_URL } from "@/lib/contact";
 import { BrandMark } from "./brand-mark";
 import { Container } from "./container";
 import { cn } from "@/lib/utils";
@@ -66,14 +65,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3 whitespace-nowrap">
-          <a
-            href={KAKAO_CHAT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/inquiry"
             className="rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             {t("concierge")}
-          </a>
+          </Link>
           {ENGLISH_ENABLED && <LocaleSwitch locale={locale} onSwitch={switchLocale} />}
         </div>
       </Container>
