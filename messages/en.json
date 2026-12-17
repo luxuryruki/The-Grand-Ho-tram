@@ -8,18 +8,22 @@
     "consult": "AI Consult",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "inquiry": "Contact us"
+    "inquiry": "Contact us",
+    "guide": "Guide",
+    "facilities": "Facilities",
+    "concierge": "Concierge"
   },
   "footer": {
+    "linkFacilities": "Resort facilities",
     "description": "Hotels, golf and private transfers at the Ho Tram resort — The Concierge Ho Tram helps you plan a smooth trip.",
     "linkHotels": "Hotels",
     "linkGolf": "The Bluffs Golf",
-    "linkCasino": "Casino facility",
     "linkEvents": "Events & Promotions",
     "copyright": "© {year} The Concierge Ho Tram. All rights reserved.",
     "linkInquiry": "Contact us",
     "independent": "The Concierge Ho Tram is an independently operated guide and is not the official website of any hotel, golf course or facility featured here. All names and trademarks belong to their respective owners.",
-    "tagline": "Your Private Gateway to Ho Tram"
+    "tagline": "Your Private Gateway to Ho Tram",
+    "linkGuide": "Guide"
   },
   "hotels": {
     "pageTitle": "Our Hotels",
@@ -260,5 +264,30 @@
     "contextLabel": "Regarding",
     "contextHint": "Please include the details above in the chat so we can help you faster.",
     "nights": "{count, plural, one {# night} other {# nights}}"
+  },
+  "guide": {
+    "title": "Ho Tram Guide",
+    "subtitle": "Getting from Ho Chi Minh City to Ho Tram, choosing a hotel room and planning a round of golf: what you need to know for a Ho Tram trip.",
+    "empty": "No posts yet. Check back soon.",
+    "views": "{count} views",
+    "viewsLabel": "Views",
+    "recommend": "Recommend",
+    "recommended": "Recommended",
+    "recommendError": "Couldn't save your recommendation. Please try again shortly.",
+    "backToList": "All guides",
+    "draftNotice": "Draft preview. Only admins can see this.",
+    "related": "More guides",
+    "ctaTitle": "Planning a trip to Ho Tram?",
+    "ctaBody": "Ask us about hotel rooms, golf and transfers on KakaoTalk.",
+    "ctaInquiry": "Contact us",
+    "ctaHotels": "Browse hotels",
+    "pagination": "Pagination",
+    "prevPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "facilities": {
+    "sectionNav": "Facility types",
+    "photoPending": "Photo coming soon",
+    "hoursNote": "Opening hours are as published in December 2026 and may change."
   }
 }

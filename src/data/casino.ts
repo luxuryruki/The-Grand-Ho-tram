@@ -9,10 +9,10 @@ export function casinoText(value: Localized, locale: string): string {
 
 export const CASINO_HERO = {
   eyebrow: "THE GRAND HO TRAM",
-  title: { ko: "카지노 시설 안내", en: "Casino facility information" },
+  title: { ko: "카지노", en: "Casino" },
   subtitle: {
-    ko: "베트남 최초의 복합리조트 카지노로, 더 그랜드 호짬 안에 자리하고 있습니다. 그 규모와 게임 종류 등 시설 정보를 소개합니다.",
-    en: "Vietnam's first international integrated resort casino, located within The Grand Ho Tram complex. This page introduces the facility, including its size and the games on offer.",
+    ko: "실제 딜러와 게임을 즐길 수 있는 호치민 유일의 카지노가 더 그랜드 호짬에서 여행의 즐거움을 더해 드립니다.",
+    en: "At The Grand Ho Tram, Ho Chi Minh City's only casino with live dealers adds to the enjoyment of your stay.",
   },
 };
 

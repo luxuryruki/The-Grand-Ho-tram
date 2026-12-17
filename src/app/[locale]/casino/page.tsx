@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/site/container";
+import { FacilityTabs } from "@/components/facilities/facility-tabs";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import {
   CASINO_AREAS,
@@ -38,7 +39,12 @@ export default async function CasinoPage({
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-border">
+      {/* 다른 시설 페이지와 같은 자리에 이동 버튼을 둡니다. */}
+      <Container className="pt-12 pb-8 sm:pt-20">
+        <FacilityTabs current="/casino" locale={locale} />
+      </Container>
+
+      <section className="relative overflow-hidden border-y border-border">
         <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[62%]">
           <Image
             src={CASINO_IMAGES.hero}

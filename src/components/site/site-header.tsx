@@ -1,23 +1,23 @@
 "use client";
 
-import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useConsult } from "@/components/consult/consult-provider";
 import { CONSULT_ENABLED, ENGLISH_ENABLED } from "@/lib/features";
+import { KAKAO_CHAT_URL } from "@/lib/contact";
 import { BrandMark } from "./brand-mark";
 import { Container } from "./container";
 import { cn } from "@/lib/utils";
 
+// 메뉴는 모바일에서도 한 줄에 들어가도록 5개로 유지합니다. 홈은 로고로 갑니다.
 const NAV_LINKS = [
-  { href: "/", key: "home" },
-  { href: "/hotels", key: "hotels" },
-  { href: "/golf", key: "golf" },
-  { href: "/casino", key: "casino" },
-  { href: "/events", key: "events" },
+  { href: "/hotels", key: "hotels", match: ["/hotels"] },
+  { href: "/golf", key: "golf", match: ["/golf"] },
+  // 리조트 시설은 카지노 페이지부터 보여 주고, 다른 시설은 페이지 위쪽 버튼으로 옮겨 갑니다.
+  { href: "/casino", key: "facilities", match: ["/casino", "/facilities"] },
+  { href: "/guide", key: "guide", match: ["/guide"] },
+  { href: "/events", key: "events", match: ["/events"] },
 ] as const;
 
 export function SiteHeader() {
@@ -26,114 +26,65 @@ export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const consult = useConsult();
-  const [open, setOpen] = useState(false);
 
   function switchLocale(nextLocale: string) {
     router.replace(pathname, { locale: nextLocale });
-    setOpen(false);
   }
+
+  const links = NAV_LINKS.map((item) => {
+    const active = item.match.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+    return (
+      <Link
+        key={item.key}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "py-2 transition-colors duration-200 hover:text-fg",
+          active ? "font-medium text-accent" : "text-fg-muted"
+        )}
+      >
+        {t(item.key)}
+      </Link>
+    );
+  });
+  const consultButton = CONSULT_ENABLED && (
+    <button type="button" onClick={consult.open} className="py-2 text-fg-muted transition-colors hover:text-fg">
+      {t("consult")}
+    </button>
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between sm:h-20">
-        <Link
-          href="/"
-          aria-label="The Concierge Ho Tram"
-          className="flex shrink-0 items-center"
-          onClick={() => setOpen(false)}
-        >
+      <Container className="flex h-16 items-center justify-between gap-3 lg:h-20">
+        <Link href="/" aria-label="The Concierge Ho Tram" className="flex shrink-0 items-center">
           <BrandMark />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
-            >
-              {t(item.key)}
-            </Link>
-          ))}
-          {CONSULT_ENABLED && (
-            <button
-              type="button"
-              onClick={consult.open}
-              className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
-            >
-              {t("consult")}
-            </button>
-          )}
+        <nav className="hidden items-center gap-6 whitespace-nowrap text-sm lg:flex xl:gap-8">
+          {links}
+          {consultButton}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <Link
-            href="/inquiry"
-            className="rounded-full border border-accent px-4 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg"
+        <div className="flex items-center gap-3 whitespace-nowrap">
+          <a
+            href={KAKAO_CHAT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            {t("inquiry")}
-          </Link>
+            {t("concierge")}
+          </a>
           {ENGLISH_ENABLED && <LocaleSwitch locale={locale} onSwitch={switchLocale} />}
         </div>
-
-        <button
-          type="button"
-          aria-label={open ? t("closeMenu") : t("openMenu")}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-fg md:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </Container>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-b border-border md:hidden"
-          >
-            <Container className="flex flex-col gap-1 py-4">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg"
-                >
-                  {t(item.key)}
-                </Link>
-              ))}
-              {CONSULT_ENABLED && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    consult.open();
-                  }}
-                  className="rounded-lg px-3 py-3 text-left text-sm text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg"
-                >
-                  {t("consult")}
-                </button>
-              )}
-              <Link
-                href="/inquiry"
-                onClick={() => setOpen(false)}
-                className="mx-3 mt-2 rounded-full border border-accent px-4 py-2.5 text-center text-sm font-medium text-accent"
-              >
-                {t("inquiry")}
-              </Link>
-              {ENGLISH_ENABLED && (
-                <div className="mt-2 px-3">
-                  <LocaleSwitch locale={locale} onSwitch={switchLocale} />
-                </div>
-              )}
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* 좁은 화면에서는 로고 아래 줄에 메뉴를 모두 펼쳐 둡니다. */}
+      <nav className="border-t border-border lg:hidden">
+        <Container className="flex h-11 items-center justify-between whitespace-nowrap text-[13px] sm:justify-center sm:gap-10 sm:text-sm">
+          {links}
+          {consultButton}
+        </Container>
+      </nav>
     </header>
   );
 }

@@ -269,3 +269,40 @@ model GolfRateSheet {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+/// 호짬 가이드 게시글 (관리자만 작성). 본문은 마크다운입니다.
+model GuidePost {
+  id          String    @id @default(cuid())
+  /// 주소에 쓰는 이름. 예: /guide/호치민에서-호짬-가는-법
+  slug        String    @unique
+  category    String    @default("etc")
+  title       String
+  /// 목록과 검색 결과에 보이는 요약. 비어 있으면 본문 앞부분을 씁니다.
+  summary     String?
+  body        String    @db.Text
+  /// 대표 이미지(Supabase Storage 공개 주소)
+  coverUrl    String?
+  isPublished Boolean   @default(false)
+  /// 처음 공개한 시각. 목록 정렬과 작성일 표시에 씁니다.
+  publishedAt DateTime?
+  viewCount   Int       @default(0)
+  likeCount   Int       @default(0)
+
+  likes GuideLike[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished, publishedAt])
+  @@index([category, isPublished, publishedAt])
+}
+
+/// 추천 기록. 방문자(쿠키의 무작위 값)당 글 하나에 한 번만 추천할 수 있습니다.
+model GuideLike {
+  postId    String
+  post      GuidePost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  visitorId String
+  createdAt DateTime  @default(now())
+
+  @@id([postId, visitorId])
+}
