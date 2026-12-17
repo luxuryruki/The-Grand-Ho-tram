@@ -25,7 +25,10 @@ export function SiteFooter() {
             {t("linkGolf")}
           </Link>
           <Link href="/casino" className="hover:text-fg">
-            {t("linkCasino")}
+            {t("linkFacilities")}
+          </Link>
+          <Link href="/guide" className="hover:text-fg">
+            {t("linkGuide")}
           </Link>
           <Link href="/events" className="hover:text-fg">
             {t("linkEvents")}

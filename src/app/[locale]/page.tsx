@@ -188,7 +188,7 @@ export default async function HomePage({
       </section>
 
       {/* 카카오톡 문의: QR을 바로 보여 줍니다 */}
-      <section id="kakao-contact" className="scroll-mt-20 border-t border-border py-20 sm:py-28">
+      <section id="kakao-contact" className="scroll-mt-28 lg:scroll-mt-20 border-t border-border py-20 sm:py-28">
         <Container>
           <Reveal className="grid items-center gap-10 rounded-3xl border border-border bg-bg-elevated px-6 py-12 sm:px-12 sm:py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
             <div className="text-center md:text-left">

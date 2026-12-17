@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   LogOut,
   MessageSquare,
+  Newspaper,
   UserPlus,
   Users,
   type LucideIcon,
@@ -25,6 +26,7 @@ type NavItem = {
 const NAV: NavItem[] = [
   { href: "/admin", label: "대시보드", icon: LayoutDashboard, exact: true },
   { href: "/admin/events", label: "이벤트 관리", icon: CalendarRange },
+  { href: "/admin/guide", label: "호짬 가이드", icon: Newspaper },
   { href: "/admin/hotel-types", label: "호텔 타입", icon: BedDouble },
   { href: "/admin/reservations", label: "예약 요청", icon: Users },
   { href: "/admin/memberships", label: "통합 문의", icon: UserPlus },

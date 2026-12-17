@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { FACILITY_SECTIONS } from "@/data/facilities";
 import { HOTELS } from "@/data/hotels";
 import { prisma } from "@/lib/prisma";
 import { publicEventWhere } from "@/lib/events";
@@ -24,18 +25,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ]),
     { url: `${base}/golf`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...FACILITY_SECTIONS.map((section) => ({
+      url: `${base}/facilities/${section.id}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     { url: `${base}/casino`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/guide`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/events`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/inquiry`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
   ];
 
   try {
-    const events = await prisma.event.findMany({
-      where: publicEventWhere(now),
-      select: { id: true, updatedAt: true },
-    });
+    const [events, posts] = await Promise.all([
+      prisma.event.findMany({ where: publicEventWhere(now), select: { id: true, updatedAt: true } }),
+      prisma.guidePost.findMany({ where: { isPublished: true }, select: { slug: true, updatedAt: true } }),
+    ]);
     return [
       ...pages,
+      ...posts.map((p) => ({
+        url: `${base}/guide/${encodeURIComponent(p.slug)}`,
+        lastModified: p.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      })),
       ...events.map((e) => ({
         url: `${base}/events/${e.id}`,
         lastModified: e.updatedAt,
