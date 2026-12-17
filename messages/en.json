@@ -145,13 +145,6 @@
       "viewAll": "View all events",
       "empty": "No events are running right now. Check back soon."
     },
-    "cta": {
-      "title": "Message us on KakaoTalk",
-      "subtitle": "Scan the QR code with KakaoTalk to join the chat room and our team will walk you through the details.",
-      "button": "Chat with us on KakaoTalk",
-      "qrAlt": "KakaoTalk inquiry QR code",
-      "qrCaption": "Scan the QR code with KakaoTalk"
-    },
     "guide": {
       "title": "Your dedicated concierge\nfor The Grand Ho Tram resort",
       "body": "About two hours by road from Ho Chi Minh City, The Grand Ho Tram resort complex sits on the Ho Tram coast. From the rooms and facilities of its three hotels to The Bluffs golf course and transfers, we guide first-time visitors step by step to choices that fit their schedule and party.",
@@ -268,6 +261,10 @@
   "guide": {
     "title": "Ho Tram Guide",
     "subtitle": "Getting from Ho Chi Minh City to Ho Tram, choosing a hotel room and planning a round of golf: what you need to know for a Ho Tram trip.",
+    "allPosts": "All posts",
+    "tableNo": "No.",
+    "tableTitle": "Title",
+    "tableDate": "Date",
     "empty": "No posts yet. Check back soon.",
     "views": "{count} views",
     "viewsLabel": "Views",

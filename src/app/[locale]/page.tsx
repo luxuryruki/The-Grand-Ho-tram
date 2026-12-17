@@ -2,9 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/site/container";
-import { MessageCircle } from "lucide-react";
 import { buttonClassName } from "@/components/ui/button";
-import { KAKAO_CHAT_URL } from "@/lib/contact";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { EventCard } from "@/components/events/event-card";
 import { ResortGuide } from "@/components/home/resort-guide";
@@ -92,9 +90,9 @@ export default async function HomePage({
           </Reveal>
           <Reveal delay={0.15}>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <a href="#kakao-contact" className={buttonClassName("primary", "lg")}>
+              <Link href="/inquiry" className={buttonClassName("primary", "lg")}>
                 {t("hero.ctaPrimary")}
-              </a>
+              </Link>
               <Link
                 href="/events"
                 className={buttonClassName("secondary", "lg")}
@@ -184,42 +182,6 @@ export default async function HomePage({
               ))}
             </RevealGroup>
           )}
-        </Container>
-      </section>
-
-      {/* 카카오톡 문의: QR을 바로 보여 줍니다 */}
-      <section id="kakao-contact" className="scroll-mt-28 lg:scroll-mt-20 border-t border-border py-20 sm:py-28">
-        <Container>
-          <Reveal className="grid items-center gap-10 rounded-3xl border border-border bg-bg-elevated px-6 py-12 sm:px-12 sm:py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
-            <div className="text-center md:text-left">
-              <h2 className="break-keep text-2xl font-semibold text-fg sm:text-3xl">{t("cta.title")}</h2>
-              <p className="mt-4 max-w-md break-keep text-sm leading-relaxed text-fg-muted sm:text-base md:mx-0 mx-auto">
-                {t("cta.subtitle")}
-              </p>
-              <a
-                href={KAKAO_CHAT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClassName("primary", "lg", "mt-7 w-full sm:w-auto md:hidden")}
-              >
-                <MessageCircle size={18} />
-                {t("cta.button")}
-              </a>
-            </div>
-            <div className="mx-auto text-center">
-              <div className="w-56 overflow-hidden rounded-2xl bg-white p-2 sm:w-64">
-                <Image
-                  src="/kakao/chat-qr.png"
-                  alt={t("cta.qrAlt")}
-                  width={800}
-                  height={800}
-                  sizes="256px"
-                  className="h-auto w-full"
-                />
-              </div>
-              <p className="mt-4 text-sm font-medium text-fg">{t("cta.qrCaption")}</p>
-            </div>
-          </Reveal>
         </Container>
       </section>
     </div>

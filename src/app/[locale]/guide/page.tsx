@@ -6,7 +6,8 @@ import { Container } from "@/components/site/container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { GuideCard } from "@/components/guide/guide-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { GUIDE_PAGE_SIZE } from "@/lib/guide";
+import { formatGuideDate, GUIDE_CARD_COUNT, GUIDE_PAGE_SIZE } from "@/lib/guide";
+import { withBoost } from "@/lib/guide-boost";
 import { prisma } from "@/lib/prisma";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -34,21 +35,27 @@ export default async function GuideListPage({
   searchParams: SearchParams;
 }) {
   const { locale } = await params;
-  const page = pageNumber((await searchParams).page);
+  const requested = pageNumber((await searchParams).page);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "guide" });
 
-  const [total, posts] = await Promise.all([
-    prisma.guidePost.count({ where: { isPublished: true } }),
+  const where = { isPublished: true };
+  const orderBy = [{ publishedAt: "desc" as const }, { createdAt: "desc" as const }];
+  const total = await prisma.guidePost.count({ where });
+  const pages = Math.max(1, Math.ceil(total / GUIDE_PAGE_SIZE));
+  const page = Math.min(requested, pages);
+  const [latest, rows] = await Promise.all([
+    prisma.guidePost.findMany({ where, orderBy, take: GUIDE_CARD_COUNT }),
     prisma.guidePost.findMany({
-      where: { isPublished: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      where,
+      orderBy,
       skip: (page - 1) * GUIDE_PAGE_SIZE,
       take: GUIDE_PAGE_SIZE,
+      select: { id: true, slug: true, title: true, publishedAt: true, viewCount: true, likeCount: true },
     }),
   ]);
-  const pages = Math.max(1, Math.ceil(total / GUIDE_PAGE_SIZE));
-  const pageHref = (n: number) => (n === 1 ? "/guide" : `/guide?page=${n}`);
+  // 페이지를 넘기면 화면이 맨 위가 아니라 표 위치에 머물게 합니다.
+  const pageHref = (n: number) => `${n === 1 ? "/guide" : `/guide?page=${n}`}#all-posts`;
 
   return (
     <Container className="py-16 sm:py-24">
@@ -65,16 +72,63 @@ export default async function GuideListPage({
         </p>
       </Reveal>
 
-      {posts.length === 0 ? (
+      {total === 0 ? (
         <p className="mt-12 rounded-2xl border border-border bg-bg-elevated p-8 text-sm text-fg-muted">{t("empty")}</p>
       ) : (
-        <RevealGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <RevealItem key={post.id}>
-              <GuideCard post={post} locale={locale} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <>
+          <RevealGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {latest.map((post) => (
+              <RevealItem key={post.id}>
+                <GuideCard post={post} locale={locale} />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+
+          <section id="all-posts" className="mt-20 scroll-mt-32 lg:scroll-mt-24">
+            <h2 className="text-2xl font-semibold text-fg">{t("allPosts")}</h2>
+            <div className="mt-5 overflow-hidden rounded-2xl border border-border">
+              <table className="w-full table-fixed text-left text-sm">
+                <thead className="border-b border-border bg-bg-elevated text-xs text-fg-subtle">
+                  <tr>
+                    <th scope="col" className="hidden w-16 px-4 py-3 text-center font-medium sm:table-cell">
+                      {t("tableNo")}
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-medium">{t("tableTitle")}</th>
+                    <th scope="col" className="hidden w-40 px-4 py-3 font-medium sm:table-cell">{t("tableDate")}</th>
+                    <th scope="col" className="w-20 px-3 py-3 text-right font-medium">{t("viewsLabel")}</th>
+                    <th scope="col" className="w-16 px-3 py-3 text-right font-medium">{t("recommend")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, index) => {
+                    const shown = withBoost(row);
+                    const date = row.publishedAt ? formatGuideDate(row.publishedAt, locale) : "";
+                    return (
+                      <tr key={row.id} className="border-b border-border last:border-b-0 hover:bg-bg-elevated/60">
+                        <td className="hidden px-4 py-3.5 text-center tabular-nums text-fg-subtle sm:table-cell">
+                          {total - (page - 1) * GUIDE_PAGE_SIZE - index}
+                        </td>
+                        <td className="px-4 py-3.5">
+                          <Link href={`/guide/${row.slug}`} className="line-clamp-2 break-keep text-fg hover:text-accent">
+                            {row.title}
+                          </Link>
+                          <span className="mt-1 block text-xs text-fg-subtle sm:hidden">{date}</span>
+                        </td>
+                        <td className="hidden px-4 py-3.5 text-fg-muted sm:table-cell">{date}</td>
+                        <td className="px-3 py-3.5 text-right tabular-nums text-fg-muted">
+                          {shown.viewCount.toLocaleString("ko-KR")}
+                        </td>
+                        <td className="px-3 py-3.5 text-right tabular-nums text-fg-muted">
+                          {shown.likeCount.toLocaleString("ko-KR")}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
       )}
 
       {pages > 1 && (
